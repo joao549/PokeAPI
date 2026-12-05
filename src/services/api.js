@@ -8,7 +8,11 @@ async function getPokemon(identifier) {
             throw new Error('Pokemon não encontrado, verifique a consulta e tente novamente.')
         }
 
-        return await response.json();
+        const data = await response.json();
+
+        return data;
+
+        
     } catch (e) {
         throw e;
     }
@@ -20,11 +24,12 @@ async function getPokemons(limit = 20, offset = 0) {
 
         if (!response.ok) {
             throw new Error('Erro ao buscar Pokémon');
-        }
+        }        
 
-        const data = await response.json();
+        const data = await response.json()
 
-        return data
+        return data;
+        
     } catch (e) {
         throw e;
     }
