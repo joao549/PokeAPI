@@ -42,3 +42,5 @@ async function getPokemonSpecies(id) {
 async function PokemonTypes(){
     //TODO
 }
+
+export {getPokemon, getPokemons};
