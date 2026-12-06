@@ -1,16 +1,26 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useEffect } from 'react';
-import {getPokemon, getPokemons} from './src/services/api'
+import HomeScreen from './src/screens/HomeScreen';
+import PokemonScreen from './src/screens/PokemonScreen'
+import { getPokemons } from './src/services/api'
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+const stack = createNativeStackNavigator();
+
 
 export default function App() {
   useEffect(() => {
-  getPokemons().then(data => console.log(data.results[0]));
-}, []);
+    getPokemons().then(data => console.log(data.results[0]));
+  }, []);
   return (
-    <View style={styles.container}>      
-        
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name = "Home" component={HomeScreen}/>
+
+      <Stack.Screen name="Pokemon" component={PokemonScreen}/>
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 

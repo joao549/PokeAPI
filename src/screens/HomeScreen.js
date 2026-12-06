@@ -1,15 +1,34 @@
 import { useState, useEffect } from "react";
 import { getPokemons } from "../services/api";
-import { View,Text } from "react-native";
+import { FlatList, Pressable } from "react-native";
+import PokemonCard from "../components/PokemonCard";
 
-export default function HomeScreen(){
+export default function HomeScreen() {
     const [pokemons, setPokemons] = useState([]);
+
     useEffect(() => {
-    getPokemons()
-        .then(data => setPokemons(data.results))
-        .catch(error => console.log(error));
-}, []);
-    return(
-        <Text>Pokedex</Text>
+        getPokemons()
+            .then(data => setPokemons(data.results))
+            .catch(error => console.log(error));
+    }, []);
+
+    return (
+        <FlatList
+            data={pokemons}
+            renderItem={({ item }) => {
+                const partes = item.url.split("/");
+                const id = partes[partes.length -2];
+                const image = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+                return (                    
+                    <PokemonCard
+                        name={item.name}
+                        id = {id}
+                        image = {image}
+                    />
+                );
+            }}
+            keyExtractor={item => item.name}
+        />
     );
 }
