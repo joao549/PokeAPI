@@ -3,7 +3,7 @@ import { getPokemons } from "../services/api";
 import { FlatList, Pressable } from "react-native";
 import PokemonCard from "../components/PokemonCard";
 
-export default function HomeScreen() {
+export default function HomeScreen({navigation}) {
     const [pokemons, setPokemons] = useState([]);
 
     useEffect(() => {
@@ -25,6 +25,7 @@ export default function HomeScreen() {
                         name={item.name}
                         id = {id}
                         image = {image}
+                        navigation={navigation}
                     />
                 );
             }}

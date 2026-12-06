@@ -15,11 +15,11 @@ export default function App() {
   }, []);
   return (
     <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name = "Home" component={HomeScreen}/>
+      <stack.Navigator>
+        <stack.Screen name = "Home" component={HomeScreen}/>
 
-      <Stack.Screen name="Pokemon" component={PokemonScreen}/>
-      </Stack.Navigator>
+      <stack.Screen name = "Pokemon" component={PokemonScreen} options={{title : 'Detalhes do Pokémon'}}/>
+      </stack.Navigator>
     </NavigationContainer>
   );
 }

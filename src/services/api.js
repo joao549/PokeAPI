@@ -1,46 +1,48 @@
 const BASE_URL = 'https://pokeapi.co/api/v2';
 
 async function getPokemon(identifier) {
-    try {
-        const response = await fetch(`${BASE_URL}/pokemon/${identifier}`);
+    const response = await fetch(`${BASE_URL}/pokemon/${identifier}`);
 
-        if (!response.ok) {
-            throw new Error('Pokemon não encontrado, verifique a consulta e tente novamente.')
-        }
-
-        const data = await response.json();
-
-        return data;
-
-        
-    } catch (e) {
-        throw e;
+    if (!response.ok) {
+        throw new Error('Pokemon não encontrado, verifique a consulta e tente novamente.')
     }
+
+    const data = await response.json();
+
+    return data;
 }
 
 async function getPokemons(limit = 20, offset = 0) {
-    try {
-        const response = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`);
+    const response = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`);
 
-        if (!response.ok) {
-            throw new Error('Erro ao buscar Pokémon');
-        }        
-
-        const data = await response.json()
-
-        return data;
-        
-    } catch (e) {
-        throw e;
+    if (!response.ok) {
+        throw new Error('Erro ao buscar Pokémon');
     }
+
+    const data = await response.json()
+
+    return data;
 }
 
 async function getPokemonSpecies(id) {
-    //TODO
+    const response = await fetch(`${BASE_URL}/pokemon-species/${id}`);
+
+    if (!response.ok) {
+        throw new Error("Erro ao buscar a espécie do Pokémon");
+    }
+    const data = await response.json();
+
+    return data
 }
 
-async function PokemonTypes(){
-    //TODO
+async function getEvolutionChain(url) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error('Erro ao buscar cadeia evolutiva');
+    }
+
+    return await response.json();
 }
 
-export {getPokemon, getPokemons};
+export { getPokemon, getPokemons, getPokemonSpecies, getEvolutionChain };
