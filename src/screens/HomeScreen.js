@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { getPokemons } from "../services/api";
-import { FlatList, Pressable } from "react-native";
+import { FlatList } from "react-native";
 import PokemonCard from "../components/PokemonCard";
 
-export default function HomeScreen({navigation}) {
+export default function HomeScreen({ navigation }) {
     const [pokemons, setPokemons] = useState([]);
 
     useEffect(() => {
@@ -17,19 +17,19 @@ export default function HomeScreen({navigation}) {
             data={pokemons}
             renderItem={({ item }) => {
                 const partes = item.url.split("/");
-                const id = partes[partes.length -2];
+                const id = partes[partes.length - 2];
                 const image = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
-                return (                    
+                return (
                     <PokemonCard
                         name={item.name}
-                        id = {id}
-                        image = {image}
+                        id={id}
+                        image={image}
                         navigation={navigation}
                     />
                 );
             }}
-            keyExtractor={item => item.name}
+            keyExtractor={item => item.name} numColumns={2}
         />
     );
 }

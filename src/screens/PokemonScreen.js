@@ -3,6 +3,7 @@ import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 import { getPokemon, getPokemonSpecies, getEvolutionChain } from '../services/api';
 import formatName from '../utils/formatName';
 import typeColors from '../utils/typeColors';
+import pokemonImages from '../utils/pokemonImages';
 
 function getEvolutionNames(chain) {
     const names = [];
@@ -51,128 +52,140 @@ export default function PokemonScreen({ route }) {
 
     return (
         <ScrollView
-    showsVerticalScrollIndicator={false}
-    contentContainerStyle={styles.container}
->
-        <View>
-            <Text style={styles.pokemonName}>{pokemon ? formatName(pokemon.name) : "Carregando..."}</Text>
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.container}
+        >
+            <View>
+                <View style={styles.pokemonHeader}>
+                    {pokemon && (
+                        <Image
+                            source={pokemonImages[pokemon.id]}
+                            style={styles.pokemonImage}
+                            resizeMode="contain"
+                        />
+                    )}
 
-            {pokemon && (
-                <View style={styles.types}>
-                    {pokemon.types.map(item => (
-                        <View
-                            key={item.type.name}
-                            style={[
-                                styles.typeBadge,
-                                { backgroundColor: typeColors[item.type.name] }
-                            ]}
-                        >
-                            <Text style={styles.typeText}>
-                                {formatName(item.type.name)}
-                            </Text>
-                        </View>
-                    ))}
+                    <Text style={styles.pokemonName}>
+                        {pokemon ? formatName(pokemon.name) : "Carregando..."}
+                    </Text>
                 </View>
-            )}
 
-            {pokemon && (
-                <View style={styles.measurements}>
-                    <View>
-                        <Text style={styles.measurementLabel}>Altura</Text>
-                        <Text style={styles.measurementValue}>
-                            {(pokemon.height / 10).toFixed(1)} m
-                        </Text>
-                    </View>
-
-                    <View>
-                        <Text style={styles.measurementLabel}>Peso</Text>
-                        <Text style={styles.measurementValue}>
-                            {(pokemon.weight / 10).toFixed(1)} kg
-                        </Text>
-                    </View>
-                </View>
-            )}
-
-            {pokemon && (
-                <View style={styles.abilities}>
-                    <Text style={styles.sectionTitle}>Habilidades</Text>
-
-                    <View style={styles.abilitiesList}>
-                        {pokemon.abilities.map(item => (
+                {pokemon && (
+                    <View style={styles.types}>
+                        {pokemon.types.map(item => (
                             <View
-                                key={item.ability.name}
-                                style={styles.abilityItem}
+                                key={item.type.name}
+                                style={[
+                                    styles.typeBadge,
+                                    { backgroundColor: typeColors[item.type.name] }
+                                ]}
                             >
-                                <Text style={styles.abilityIcon}>✦</Text>
-                                <Text style={styles.abilityName}>
-                                    {formatName(item.ability.name)}
+                                <Text style={styles.typeText}>
+                                    {formatName(item.type.name)}
                                 </Text>
                             </View>
                         ))}
                     </View>
-                </View>
-            )}
+                )}
 
-            {pokemon && (
-    <View style={styles.stats}>
-        <Text style={styles.sectionTitle}>Atributos</Text>
-
-        {pokemon.stats.map(item => (
-            <View key={item.stat.name} style={styles.statItem}>
-                <View style={styles.statHeader}>
-                    <Text style={styles.statName}>
-                        {formatName(item.stat.name.replace('-', ' '))}
-                    </Text>
-
-                    <Text style={styles.statValue}>
-                        {item.base_stat}
-                    </Text>
-                </View>
-
-                <View style={styles.statBarBackground}>
-                    <View
-                        style={[
-                            styles.statBarFill,
-                            { width: `${Math.min(item.base_stat / 255 * 100, 100)}%` }
-                        ]}
-                    />
-                </View>
-            </View>
-        ))}
-    </View>
-)}
-
-            <Text style={styles.sectionTitle}>Cadeia Evolutiva</Text>
-
-            <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.evolutionChain}
-            >
-                {evolutionNames.map((pokemon, index) => {
-                    const image = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
-
-                    return (
-                        <View key={pokemon.id} style={styles.evolutionItem}>
-                            <View style={styles.pokemon}>
-                                <Image
-                                    source={{ uri: image }}
-                                    style={styles.image}
-                                />
-                                <Text>{formatName(pokemon.name)}</Text>
-                            </View>
-
-                            {index < evolutionNames.length - 1 && (
-                                <Text style={styles.arrow}>→</Text>
-                            )}
+                {pokemon && (
+                    <View style={styles.measurements}>
+                        <View>
+                            <Text style={styles.measurementLabel}>Altura</Text>
+                            <Text style={styles.measurementValue}>
+                                {(pokemon.height / 10).toFixed(1)} m
+                            </Text>
                         </View>
-                    );
-                })}
-            </ScrollView>
-        </View>
+
+                        <View>
+                            <Text style={styles.measurementLabel}>Peso</Text>
+                            <Text style={styles.measurementValue}>
+                                {(pokemon.weight / 10).toFixed(1)} kg
+                            </Text>
+                        </View>
+                    </View>
+                )}
+
+                {pokemon && (
+                    <View style={styles.abilities}>
+                        <Text style={styles.sectionTitle}>Habilidades</Text>
+
+                        <View style={styles.abilitiesList}>
+                            {pokemon.abilities.map(item => (
+                                <View
+                                    key={item.ability.name}
+                                    style={styles.abilityItem}
+                                >
+                                    <Text style={styles.abilityIcon}>✦</Text>
+                                    <Text style={styles.abilityName}>
+                                        {formatName(item.ability.name)}
+                                    </Text>
+                                </View>
+                            ))}
+                        </View>
+                    </View>
+                )}
+
+                {pokemon && (
+                    <View style={styles.stats}>
+                        <Text style={styles.sectionTitle}>Atributos</Text>
+
+                        {pokemon.stats.map(item => (
+                            <View key={item.stat.name} style={styles.statItem}>
+                                <View style={styles.statHeader}>
+                                    <Text style={styles.statName}>
+                                        {formatName(item.stat.name.replace('-', ' '))}
+                                    </Text>
+
+                                    <Text style={styles.statValue}>
+                                        {item.base_stat}
+                                    </Text>
+                                </View>
+
+                                <View style={styles.statBarBackground}>
+                                    <View
+                                        style={[
+                                            styles.statBarFill,
+                                            { width: `${Math.min(item.base_stat / 255 * 100, 100)}%` }
+                                        ]}
+                                    />
+                                </View>
+                            </View>
+                        ))}
+                    </View>
+                )}
+
+                <Text style={styles.sectionTitle}>Cadeia Evolutiva</Text>
+
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.evolutionChain}
+                >
+                    {evolutionNames.map((pokemon, index) => {
+                        const image = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`;
+
+                        return (
+                            <View key={pokemon.id} style={styles.evolutionItem}>
+                                <View style={styles.pokemon}>
+                                    <Image
+                                        source={{ uri: image }}
+                                        style={styles.image}
+                                    />
+                                    <Text>{formatName(pokemon.name)}</Text>
+                                </View>
+
+                                {index < evolutionNames.length - 1 && (
+                                    <Text style={styles.arrow}>→</Text>
+                                )}
+                            </View>
+                        );
+                    })}
+                </ScrollView>
+            </View>
         </ScrollView>
     );
-    
+
 }
 
 const styles = StyleSheet.create({
@@ -195,9 +208,21 @@ const styles = StyleSheet.create({
         padding: 10,
 
     },
+    pokemonHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 10,
+    },
+
+    pokemonImage: {
+        width: 75,
+        height: 75,
+    },
+
     image: {
-        width: 200,
-        height: 200,
+        width: 100,
+        height: 100,
     },
     arrow: {
         fontSize: 24,
