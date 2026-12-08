@@ -34,6 +34,7 @@ export default function PokemonScreen({ route }) {
         getPokemon(id)
             .then(data => {
                 setPokemon(data);
+                console.log(data.stats);
 
                 return getPokemonSpecies(id);
             })
@@ -49,6 +50,10 @@ export default function PokemonScreen({ route }) {
     }, [id]);
 
     return (
+        <ScrollView
+    showsVerticalScrollIndicator={false}
+    contentContainerStyle={styles.container}
+>
         <View>
             <Text style={styles.pokemonName}>{pokemon ? formatName(pokemon.name) : "Carregando..."}</Text>
 
@@ -92,14 +97,50 @@ export default function PokemonScreen({ route }) {
                 <View style={styles.abilities}>
                     <Text style={styles.sectionTitle}>Habilidades</Text>
 
-                    {pokemon.abilities.map(item => (
-                        <View key={item.ability.name}>
-                            <Text>{formatName(item.ability.name)}</Text>
-
-                        </View>
-                    ))}
+                    <View style={styles.abilitiesList}>
+                        {pokemon.abilities.map(item => (
+                            <View
+                                key={item.ability.name}
+                                style={styles.abilityItem}
+                            >
+                                <Text style={styles.abilityIcon}>✦</Text>
+                                <Text style={styles.abilityName}>
+                                    {formatName(item.ability.name)}
+                                </Text>
+                            </View>
+                        ))}
+                    </View>
                 </View>
             )}
+
+            {pokemon && (
+    <View style={styles.stats}>
+        <Text style={styles.sectionTitle}>Atributos</Text>
+
+        {pokemon.stats.map(item => (
+            <View key={item.stat.name} style={styles.statItem}>
+                <View style={styles.statHeader}>
+                    <Text style={styles.statName}>
+                        {formatName(item.stat.name.replace('-', ' '))}
+                    </Text>
+
+                    <Text style={styles.statValue}>
+                        {item.base_stat}
+                    </Text>
+                </View>
+
+                <View style={styles.statBarBackground}>
+                    <View
+                        style={[
+                            styles.statBarFill,
+                            { width: `${Math.min(item.base_stat / 255 * 100, 100)}%` }
+                        ]}
+                    />
+                </View>
+            </View>
+        ))}
+    </View>
+)}
 
             <Text style={styles.sectionTitle}>Cadeia Evolutiva</Text>
 
@@ -129,7 +170,9 @@ export default function PokemonScreen({ route }) {
                 })}
             </ScrollView>
         </View>
+        </ScrollView>
     );
+    
 }
 
 const styles = StyleSheet.create({
@@ -213,8 +256,78 @@ const styles = StyleSheet.create({
         letterSpacing: 1,
     },
     abilities: {
-    marginTop: 20,
-    paddingHorizontal: 15,
-    gap: 10,
-},
+        marginTop: 20,
+        paddingHorizontal: 15,
+    },
+
+    abilitiesList: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: 12,
+    },
+
+    abilityItem: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#EEEEEE',
+        padding: 12,
+        borderRadius: 10,
+        gap: 8,
+    },
+
+    abilityIcon: {
+        fontSize: 24,
+        color: '#707070',
+    },
+
+    abilityName: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#222222',
+        textAlign: 'center',
+    },
+    stats: {
+        marginTop: 20,
+        paddingHorizontal: 20,
+        gap: 14,
+    },
+
+    statItem: {
+        backgroundColor: '#EEEEEE',
+        padding: 12,
+        borderRadius: 10,
+        gap: 8,
+    },
+
+    statHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+
+    statName: {
+        fontSize: 14,
+        fontWeight: '600',
+        color: '#444444',
+    },
+
+    statValue: {
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: '#222222',
+    },
+
+    statBarBackground: {
+        height: 10,
+        backgroundColor: '#D0D0D0',
+        borderRadius: 10,
+        overflow: 'hidden',
+    },
+
+    statBarFill: {
+        height: '100%',
+        backgroundColor: '#78C850',
+        borderRadius: 10,
+    },
 });

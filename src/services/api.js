@@ -12,7 +12,7 @@ async function getPokemon(identifier) {
     return data;
 }
 
-async function getPokemons(limit = 20, offset = 0) {
+async function getPokemons(limit = 151, offset = 0) {
     const response = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`);
 
     if (!response.ok) {
