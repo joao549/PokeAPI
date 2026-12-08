@@ -20,6 +20,7 @@ async function getPokemons(limit = 20, offset = 0) {
     }
 
     const data = await response.json()
+    
 
     return data;
 }
