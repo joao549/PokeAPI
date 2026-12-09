@@ -12,7 +12,7 @@ async function getPokemon(identifier) {
     return data;
 }
 
-async function getPokemons(limit = 151, offset = 0) {
+async function getPokemons(limit = 20, offset = 0) {
     const response = await fetch(`${BASE_URL}/pokemon?limit=${limit}&offset=${offset}`);
 
     if (!response.ok) {
@@ -46,4 +46,16 @@ async function getEvolutionChain(url) {
     return await response.json();
 }
 
-export { getPokemon, getPokemons, getPokemonSpecies, getEvolutionChain };
+async function getPokemonsByType(type) {
+    const response = await fetch(`${BASE_URL}/type/${type}`);
+
+    if (!response.ok) {
+        throw new Error('Erro ao buscar Pokémon por tipo');
+    }
+
+    const data = await response.json();
+
+    return data.pokemon.map(item => item.pokemon.name);
+}
+
+export { getPokemon, getPokemons, getPokemonSpecies, getEvolutionChain, getPokemonsByType };

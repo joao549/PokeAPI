@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
+import { useState, useEffect, useRef } from 'react';
+import { View, Text, Image, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { getPokemon, getPokemonSpecies, getEvolutionChain } from '../services/api';
 import formatName from '../utils/formatName';
 import typeColors from '../utils/typeColors';
@@ -11,10 +11,12 @@ function getEvolutionNames(chain) {
     const partes = chain.species.url.split('/');
     const id = partes[partes.length - 2];
 
-    names.push({
-        name: chain.species.name,
-        id: id
-    });
+    if (id >= 1 && id <= 151) {
+        names.push({
+            name: chain.species.name,
+            id: id
+        })
+    }
 
     chain.evolves_to.forEach(evolution => {
         names.push(...getEvolutionNames(evolution));
@@ -24,14 +26,16 @@ function getEvolutionNames(chain) {
 }
 
 
-export default function PokemonScreen({ route }) {
+export default function PokemonScreen({ route, navigation }) {
     const { id } = route.params;
     const [pokemon, setPokemon] = useState(null);
     const [species, setSpecies] = useState(null)
     const [evolutionChain, setEvolutionChain] = useState(null);
     const [evolutionNames, setEvolutionNames] = useState([]);
+    const scrollRef = useRef(null);
 
     useEffect(() => {
+        scrollRef.current?.scrollTo({ y: 0, animated: false });
         getPokemon(id)
             .then(data => {
                 setPokemon(data);
@@ -52,8 +56,10 @@ export default function PokemonScreen({ route }) {
 
     return (
         <ScrollView
+            ref={scrollRef}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.container}
+            
         >
             <View>
                 <View style={styles.pokemonHeader}>
@@ -168,11 +174,16 @@ export default function PokemonScreen({ route }) {
                         return (
                             <View key={pokemon.id} style={styles.evolutionItem}>
                                 <View style={styles.pokemon}>
-                                    <Image
-                                        source={{ uri: image }}
-                                        style={styles.image}
-                                    />
-                                    <Text>{formatName(pokemon.name)}</Text>
+                                    <Pressable
+                                        style={styles.pokemon}
+                                        onPress={() => navigation.navigate('Pokemon', { id: pokemon.id })}
+                                    >
+                                        <Image
+                                            source={{ uri: image }}
+                                            style={styles.image}
+                                        />
+                                        <Text>{formatName(pokemon.name)}</Text>
+                                    </Pressable>
                                 </View>
 
                                 {index < evolutionNames.length - 1 && (
